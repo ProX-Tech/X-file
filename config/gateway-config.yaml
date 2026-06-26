@@ -1,0 +1,40 @@
+version: '1.0'
+ownership: RASHAD_MASTER
+district: FISH_MARKET_DISTRICT
+status: OPERATIONAL
+
+global_gateway:
+  name: hieroglyph.x
+  type: PUBLIC_PORTAL
+  protocol: UNSTOPPABLE_DOMAINS_IPFS
+  routing:
+    allow:
+      - PUBLIC_READ
+      - BROADCAST_VIEW
+      - SEARCH_INDEX
+    restrict:
+      - VAULT_ACCESS
+      - MASTER_OVERRIDE
+  endpoints:
+    search: /api/v1/depin-index/search
+    stream: wss://hieroglyph.x/stream/depin-index
+    info: /api/v1/portal/info
+
+district_gateway:
+  name: rashad.fmd
+  type: RESTRICTED_ARCHIVE
+  protocol: HANDSHAKE_HNS_NEXUS_IP
+  routing:
+    allow:
+      - LAYER_11_MULTISIG
+      - MASTER_OVERRIDE_L12
+  security:
+    layers: [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12]
+    encryption: aes_256_gcm
+    multisig_required: 11_of_20
+    master_key_required: true
+
+metadata:
+  last_updated: '2026-05-29T00:00:00Z'
+  authority: RASHAD_MASTER
+  classification: CONFIDENTIAL
